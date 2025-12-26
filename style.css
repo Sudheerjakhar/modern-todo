@@ -1,0 +1,302 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #0f172a;
+    --card: #020617;
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+    --primary: #6366f1;
+    --border: rgba(255,255,255,0.08);
+}
+
+body.light {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #020617;
+    --muted: #475569;
+    --border: rgba(0,0,0,0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 40px;
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar h1 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* Buttons */
+.btn {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(99,102,241,0.4);
+}
+
+/* Board */
+.task-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+    padding: 30px 40px;
+}
+
+/* Columns */
+.task-container {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    animation: fadeUp 0.6s ease;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.task-header h1 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.count {
+    background: rgba(99,102,241,0.15);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Task Area */
+.task-content {
+    flex: 1;
+    padding: 8px;
+    border-radius: 14px;
+    transition: background 0.3s ease;
+}
+
+/* Task Card */
+.task {
+    background: linear-gradient(
+        135deg,
+        rgba(99,102,241,0.12),
+        rgba(139,92,246,0.12)
+    );
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    cursor: grab;
+    animation: scaleIn 0.35s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.delete-btn{
+    align-self: flex-end;
+    background: linear-gradient(135deg, #f16563, #f65c5c);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+.delete-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(241, 99, 99, 0.4);
+}
+@keyframes scaleIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.task:active {
+    cursor: grabbing;
+}
+
+.task h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.task p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Drag states */
+.task.dragging {
+    opacity: 0.5;
+    transform: rotate(2deg);
+}
+
+.task-content.drag-over {
+    background: rgba(99,102,241,0.1);
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s ease;
+}
+
+.modal.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.form {
+    background: var(--card);
+    padding: 26px;
+    border-radius: 18px;
+    width: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: pop 0.35s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+input, textarea {
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 10px;
+    color: var(--text);
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* ========================= */
+/* RESPONSIVE DESIGN */
+/* ========================= */
+
+/* Large tablets */
+@media (max-width: 1024px) {
+    .task-board {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 24px;
+    }
+
+    .navbar {
+        padding: 18px 24px;
+    }
+}
+
+/* Tablets & large phones */
+@media (max-width: 768px) {
+    .task-board {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 20px;
+    }
+
+    .navbar h1 {
+        font-size: 24px;
+    }
+
+    .btn {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+
+    .task-container {
+        min-height: auto;
+    }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .task-header h1 {
+        font-size: 18px;
+    }
+
+    .count {
+        font-size: 11px;
+        padding: 4px 10px;
+    }
+
+    .task {
+        padding: 12px;
+    }
+
+    .task h3 {
+        font-size: 14px;
+    }
+
+    .task p {
+        font-size: 12px;
+    }
+
+    .form {
+        width: 90%;
+        padding: 20px;
+    }
+
+    input,
+    textarea {
+        font-size: 14px;
+    }
+}

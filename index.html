@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <main>
+        <div class="navbar">
+            <div class="left">
+                <h1>Kaamkaro</h1>
+            </div>
+            <div class="right">
+                <button class="btn add-task-btn">Add Task</button>
+            </div>
+        </div>
+
+        <div class="task-board">
+            <!-- todo -->
+
+            <div class="todo task-container">
+                <div class="task-header">
+                    <h1>ToDo</h1>
+                    <p class="count todo-count ">Count</p>
+                </div>
+                <div class="task-content">
+                   
+                </div>
+            </div>
+
+            <!-- progress -->
+
+
+            <div class="progress task-container">
+            <div class="task-header">
+                <h1>Progress</h1>
+                <p class="count progress-count">Count</p>
+            </div>
+            <div class="task-content">
+                
+            </div>
+            </div>
+
+
+            <!-- done -->
+             
+            <div class="done task-container">
+            <div class="task-header">
+                <h1>Done</h1>
+                <p class="count done-count">Count</p>
+            </div>
+            <div class="task-content">
+                 
+            </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal">
+        <div class="form">
+            <input id="name" type="text" placeholder="Enter Title">
+            <textarea name="Description" id="description" placeholder="Enter description.."></textarea>
+            <button class="btn modal-task-btn">Add Task</button>
+            <button class="btn modal-close-btn">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
